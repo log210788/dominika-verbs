@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ec">
+<meta name="description" content="Dominika's verb practice — tenses, irregular verbs and verb patterns with clear feedback.">
+<title>Verbs with Dominika</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23245c46'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%23f7f3ec' font-family='Georgia' font-weight='bold'>V</text></svg>">
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --card: #ffffff;
+    --ink: #1c2420;
+    --muted: #5f6b65;
+    --line: #e6dfd2;
+    --green: #245c46;
+    --green-soft: #e4f1ea;
+    --green-line: #9cc8b2;
+    --red: #b4472f;
+    --red-soft: #fbebe5;
+    --red-line: #eab3a3;
+    --amber: #a86a12;
+    --amber-soft: #fdf3dc;
+    --shadow: 0 1px 2px rgba(28,36,32,.05), 0 12px 32px -16px rgba(28,36,32,.18);
+    --radius: 20px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-tap-highlight-color: transparent; }
+  body { min-height: 100vh; min-height: 100dvh; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #d9a441; outline-offset: 2px; border-radius: 12px; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 18px 18px calc(28px + env(safe-area-inset-bottom)); }
+  .hidden { display: none !important; }
+
+  /* Top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; text-align: left; }
+  .logo { width: 40px; height: 40px; border-radius: 13px; background: var(--green); color: var(--bg); display: grid; place-items: center; font: 700 22px var(--serif); }
+  .brand h1 { margin: 0; font: 700 21px/1.1 var(--serif); letter-spacing: -.2px; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+
+  /* Home */
+  .hello { font: 700 30px/1.15 var(--serif); margin: 6px 0 6px; letter-spacing: -.4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: 15px; line-height: 1.5; }
+  .start { width: 100%; border: 0; border-radius: 18px; padding: 18px; background: var(--green); color: #fff; font-weight: 800; font-size: 17px; box-shadow: 0 4px 0 #173f30; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform .08s, box-shadow .08s; }
+  .start:active { transform: translateY(3px); box-shadow: 0 1px 0 #173f30; }
+  .section-title { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 26px 2px 10px; }
+  .modes { display: grid; gap: 10px; }
+  .mode { display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); text-align: left; transition: transform .1s, border-color .15s; }
+  .mode:hover { border-color: #c9bfae; }
+  .mode:active { transform: scale(.99); }
+  .mode .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; flex: none; }
+  .mode b { display: block; font-size: 16px; }
+  .mode span.desc { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+  .mode .meter { margin-left: auto; text-align: right; font-size: 12px; font-weight: 800; color: var(--muted); flex: none; }
+  .bar { height: 5px; width: 54px; border-radius: 9px; background: var(--line); overflow: hidden; margin-top: 5px; }
+  .bar i { display: block; height: 100%; background: var(--green); border-radius: 9px; }
+  .mode.mistakes { border-color: var(--red-line); background: var(--red-soft); }
+  .foot { text-align: center; margin-top: 26px; font-size: 12px; color: var(--muted); }
+  .foot button { background: none; border: 0; color: var(--muted); text-decoration: underline; font-size: 12px; }
+
+  /* Quiz */
+  .qhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .back { background: none; border: 0; padding: 6px 4px; font-weight: 700; color: var(--muted); font-size: 14px; }
+  .count { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .dots { display: flex; gap: 5px; margin-bottom: 16px; }
+  .dots i { flex: 1; height: 7px; border-radius: 9px; background: var(--line); transition: background .25s; }
+  .dots i.now { background: #b9b0a0; }
+  .dots i.ok { background: var(--green); }
+  .dots i.bad { background: var(--red); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 22px 20px; box-shadow: var(--shadow); animation: pop .22s ease both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--bg); border-radius: 999px; padding: 5px 10px; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .listen { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); font-size: 17px; display: grid; place-items: center; }
+  .sentence { font-size: 21px; line-height: 1.55; font-weight: 600; margin: 0; }
+  .blank { display: inline-block; min-width: 82px; border-bottom: 3px dashed #d9a441; color: #a07a2c; text-align: center; padding: 0 4px; }
+  .fill { display: inline-block; padding: 1px 8px; border-radius: 9px; background: var(--green-soft); color: var(--green); border: 1px solid var(--green-line); font-weight: 800; }
+  .verb-hint { color: var(--muted); font-weight: 600; font-size: 16px; }
+  mark.clue { background: linear-gradient(transparent 55%, #fbe3a6 55%); color: inherit; padding: 0 1px; border-radius: 2px; }
+
+  .opts { display: grid; gap: 10px; margin-top: 16px; }
+  .opt { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 12px 16px; border-radius: 18px; background: var(--card); border: 1.5px solid var(--line); border-bottom-width: 4px; font-size: 17px; font-weight: 700; text-align: left; transition: transform .08s, border-color .15s, background .15s, opacity .15s; }
+  .opt:hover:not(:disabled) { border-color: #b9b0a0; }
+  .opt:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+  .opt .k { width: 28px; height: 28px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; font-size: 13px; color: var(--muted); flex: none; }
+  .opt .m { margin-left: auto; font-size: 20px; }
+  .opt.right { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .opt.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); animation: shake .3s; }
+  .opt.dim { opacity: .45; }
+  @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+  /* Typing (irregular verbs) */
+  .irr-base { font: 700 38px/1 var(--serif); margin: 4px 0 2px; }
+  .irr-cz { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .field { display: block; margin-bottom: 12px; }
+  .field span { display: block; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px 2px; }
+  .field input { width: 100%; padding: 15px 16px; font-size: 19px; font-weight: 700; border-radius: 16px; border: 1.5px solid var(--line); background: var(--bg); outline: none; }
+  .field input:focus { border-color: var(--green); background: #fff; }
+  .field input.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .field input.bad { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+  .check { margin-top: 6px; }
+
+  /* Feedback */
+  .fb { margin-top: 14px; border-radius: 22px; padding: 18px; border: 2px solid; animation: pop .22s ease both; }
+  .fb.ok { background: var(--green-soft); border-color: var(--green-line); }
+  .fb.bad { background: #fff; border-color: var(--red-line); }
+  .fb h3 { margin: 0 0 4px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .fb.ok h3 { color: var(--green); }
+  .fb.bad h3 { color: var(--red); }
+  .compare { display: grid; gap: 8px; margin: 12px 0; }
+  .compare div { display: flex; align-items: baseline; gap: 10px; padding: 10px 12px; border-radius: 14px; font-size: 15px; }
+  .compare .you { background: var(--red-soft); }
+  .compare .you s { color: var(--red); font-weight: 800; text-decoration-thickness: 2px; }
+  .compare .right { background: var(--green-soft); }
+  .compare .right b { color: var(--green); }
+  .compare small { font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); min-width: 74px; }
+  .explain { font-size: 15px; line-height: 1.55; margin: 10px 0 0; }
+  .explain + .explain { margin-top: 8px; }
+  .label { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+  .formula { display: inline-block; margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--amber-soft); color: #7a4d0c; font-weight: 700; font-size: 14px; }
+  .diff { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 17px; letter-spacing: .5px; }
+  .diff .x { background: #f6c9bc; color: var(--red); border-radius: 3px; }
+  .diff .y { background: #c7e5d5; color: var(--green); border-radius: 3px; }
+  .next { width: 100%; margin-top: 14px; border: 0; border-radius: 16px; padding: 15px; background: var(--ink); color: #fff; font-weight: 800; font-size: 16px; box-shadow: 0 4px 0 #000; transition: transform .08s, box-shadow .08s; }
+  .next:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
+  .again-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; display: flex; gap: 6px; align-items: center; }
+  .keys { text-align: center; font-size: 11px; color: var(--muted); margin-top: 14px; }
+  @media (hover: none) { .keys { display: none; } }
+
+  /* Results */
+  .result-hero { text-align: center; padding: 8px 0 4px; }
+  .big { font: 700 56px/1 var(--serif); color: var(--green); }
+  .result-hero h2 { font: 700 26px var(--serif); margin: 10px 0 4px; }
+  .result-hero p { color: var(--muted); margin: 0; }
+  .review { margin-top: 18px; display: grid; gap: 10px; }
+  .review .item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 14px; line-height: 1.5; }
+  .review .item s { color: var(--red); font-weight: 700; }
+  .review .item b { color: var(--green); }
+  .review .item p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .row { display: grid; gap: 10px; margin-top: 18px; }
+  .ghost { width: 100%; border: 1.5px solid var(--line); background: var(--card); border-radius: 16px; padding: 14px; font-weight: 800; }
+  .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+  .confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: fall 1.6s ease-in forwards; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: .6; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <button class="brand" onclick="goHome()" aria-label="Home">
+      <span class="logo">V</span>
+      <span><h1>Verbs with Dominika</h1><p>5 minutes a day</p></span>
+    </button>
+    <span class="pill" title="Days in a row">🔥 <span id="streak">0</span></span>
+  </header>
+
+  <!-- HOME -->
+  <main id="home">
+    <h2 class="hello" id="hello">Ahoj Dominika 👋</h2>
+    <p class="sub">Pick an answer and get feedback straight away. Questions you miss come back at the end of the round.</p>
+    <button class="start" onclick="start('mixed')">▶&nbsp; Start: 10 mixed verbs</button>
+
+    <div class="section-title">Or practise one thing</div>
+    <div class="modes">
+      <button class="mode" onclick="start('tense')">
+        <span class="ico" style="background:#e4f1ea">⏳</span>
+        <span><b>Choose the tense</b><span class="desc">Past, Present Perfect, Continuous, Future</span></span>
+        <span class="meter" id="m-tense"></span>
+      </button>
+      <button class="mode" onclick="start('irregular')">
+        <span class="ico" style="background:#fdf3dc">✍️</span>
+        <span><b>Irregular verbs</b><span class="desc">Type the forms: go – went – gone</span></span>
+        <span class="meter" id="m-irregular"></span>
+      </button>
+      <button class="mode" onclick="start('pattern')">
+        <span class="ico" style="background:#e8ecf7">🔀</span>
+        <span><b>-ing or to?</b><span class="desc">enjoy doing, decide to do…</span></span>
+        <span class="meter" id="m-pattern"></span>
+      </button>
+      <button class="mode mistakes hidden" id="mistakes-btn" onclick="start('mistakes')">
+        <span class="ico" style="background:#fff">🎯</span>
+        <span><b>My mistakes</b><span class="desc">Practise only what you got wrong</span></span>
+        <span class="meter" id="m-mistakes"></span>
+      </button>
+    </div>
+    <p class="foot">Made for Dominika by Lewis · <button onclick="resetAll()">reset progress</button></p>
+  </main>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="qhead">
+      <button class="back" onclick="goHome()">‹ Home</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div id="stage"></div>
+    <p class="keys">Keyboard: 1 · 2 · 3 to answer · Enter to continue</p>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="hidden"></section>
+</div>
+
+<script>
+/* =========================================================
+   QUESTION BANK
+   Tense / pattern items:
+     s    sentence, ___ = blank, (verb) hint optional
+     a    correct answer
+     o    wrong options
+     why  { wrongOption: "why it's wrong" }
+     rule short rule shown on every answer
+     f    formula
+     clue words in the sentence that tell you the answer
+   ========================================================= */
+const TENSE = [
+  { s: 'I ___ at this company for two years.', v: 'work', a: 'have worked', o: ['am working', 'worked'], clue: 'for two years', t: 'Present Perfect', f: 'have / has + past participle',
+    rule: 'It started in the past and is still true now → Present Perfect.',
+    why: { 'am working': 'Czech says "pracuju tu dva roky" (present), but English needs Present Perfect with "for + time" when it is still true now.', 'worked': '"Worked" means it is finished — you don\'t work there any more.' } },
+  { s: 'We ___ the contract two weeks ago.', v: 'sign', a: 'signed', o: ['have signed', 'were signing'], clue: 'two weeks ago', t: 'Past Simple', f: 'verb + -ed (or irregular past)',
+    rule: '"Ago", "yesterday", "last week" = finished time → Past Simple.',
+    why: { 'have signed': 'Present Perfect never goes with a finished time like "ago".', 'were signing': 'Past Continuous is for an action in progress, not a completed one.' } },
+  { s: 'I ___ my desk when two colleagues offered to help.', v: 'move', a: 'was moving', o: ['moved', 'have moved'], clue: 'when two colleagues offered', t: 'Past Continuous', f: 'was / were + -ing',
+    rule: 'Longer background action (in progress) + short action that interrupts it.',
+    why: { 'moved': 'Past Simple would mean you finished moving first, then they offered.', 'have moved': 'This is a story about a finished past moment, so no Present Perfect.' } },
+  { s: 'So far, I ___ any Christmas presents.', v: "not buy", a: "haven't bought", o: ["didn't buy", "don't buy"], clue: 'So far', t: 'Present Perfect', f: "haven't + past participle",
+    rule: '"So far / yet / already" connect the past with now → Present Perfect.',
+    why: { "didn't buy": 'Past Simple talks about a finished time. "So far" means up to now.', "don't buy": 'Present Simple is for habits, e.g. "I don\'t buy presents online."' } },
+  { s: 'The company ___ by a US investor four years ago.', v: 'buy', a: 'was bought', o: ['has been bought', 'is bought'], clue: 'four years ago', t: 'Past Simple (passive)', f: 'was / were + past participle',
+    rule: 'Finished time ("four years ago") → Past Simple, also in the passive.',
+    why: { 'has been bought': 'Never use "has been" with "ago". This was your slip in December!', 'is bought': 'This is present — but it happened four years ago.' } },
+  { s: 'Some of my colleagues ___ here for fifteen years.', v: 'be', a: 'have been', o: ['are', 'were'], clue: 'for fifteen years', t: 'Present Perfect', f: 'have / has + been',
+    rule: 'Still true now + "for / since" → Present Perfect.',
+    why: { 'are': '"They are here 15 years" is a direct translation from Czech. English needs "have been".', 'were': '"Were" means they are not here any more.' } },
+  { s: 'I ___ in the same field since my first job.', v: 'work', a: 'have been working', o: ['am working', 'work'], clue: 'since my first job', t: 'Present Perfect Continuous', f: 'have been + -ing',
+    rule: '"Since" + an activity that continues until now → Present Perfect (Continuous).',
+    why: { 'am working': '"Since" never goes with the present tense in English.', 'work': 'Present Simple + "since" is not possible.' } },
+  { s: 'At 9 pm last night I ___ dinner.', v: 'cook', a: 'was cooking', o: ['cooked', 'cook'], clue: 'At 9 pm last night', t: 'Past Continuous', f: 'was / were + -ing',
+    rule: 'In progress at a specific moment in the past → Past Continuous.',
+    why: { 'cooked': 'Past Simple = the whole finished action. At exactly 9 pm you were in the middle of it.', 'cook': 'This is present — but it was last night.' } },
+  { s: 'This week I ___ from home.', v: 'work', a: "'m working", o: ['work', 'have work'], clue: 'This week', t: 'Present Continuous', f: 'am / is / are + -ing',
+    rule: 'A temporary situation around now → Present Continuous.',
+    why: { 'work': 'Present Simple is for your normal routine ("I usually work in the office").', 'have work': 'This is not a correct verb form.' } },
+  { s: 'I usually ___ my daughter to swimming on Mondays.', v: 'take', a: 'take', o: ["'m taking", "'m used to take"], clue: 'usually', t: 'Present Simple', f: 'verb (he / she + -s)',
+    rule: 'Routines and habits (usually, every Monday) → Present Simple.',
+    why: { "'m taking": 'Present Continuous is for now or temporary situations, not routines.', "'m used to take": '"Be used to" means "be familiar with" and needs -ing: "I\'m used to taking…". For a routine just say "I usually take".' } },
+  { s: 'I ___ what you mean.', v: 'understand', a: 'understand', o: ["'m understanding", 'am understand'], clue: 'what you mean', t: 'Present Simple (state verb)', f: 'verb',
+    rule: 'State verbs (understand, know, want, need, like, believe) are not usually used with -ing.',
+    why: { "'m understanding": '"Understand" is a state, not an action — no -ing.', 'am understand': 'Never "am + base verb".' } },
+  { s: 'My parents ___ us on the 25th. It\'s all arranged.', v: 'visit', a: "'re visiting", o: ['will visit maybe', 'visit'], clue: "It's all arranged", t: 'Present Continuous (future plan)', f: 'am / is / are + -ing',
+    rule: 'A fixed arrangement with people, a time and a place → Present Continuous.',
+    why: { 'will visit maybe': '"Will" is for predictions or quick decisions, not an arrangement you already made.', 'visit': 'Present Simple for the future is only for timetables ("The train leaves at 8").' } },
+  { s: '"The printer isn\'t working." — "OK, I ___ IT."', v: 'call', a: "'ll call", o: ["'m calling", 'call'], clue: 'OK,', t: 'will (instant decision)', f: 'will + verb',
+    rule: 'A decision or offer made at the moment of speaking → "I\'ll…".',
+    why: { "'m calling": 'Present Continuous means it was already planned.', 'call': 'Present Simple doesn\'t work for an offer or decision now.' } },
+  { s: 'Look at those clouds — it ___ snow.', v: 'go', a: "'s going to", o: ['will to', 'snows'], clue: 'Look at those clouds', t: 'going to (prediction from evidence)', f: 'am / is / are + going to + verb',
+    rule: 'You can see the evidence now → "going to".',
+    why: { 'will to': 'Never "will to". It\'s "will snow" or "is going to snow".', 'snows': 'Present Simple is for general facts ("It snows a lot in January").' } },
+  { s: 'I\'ll call you when I ___ home.', v: 'get', a: 'get', o: ['will get', "'m getting"], clue: 'when', t: 'Present Simple (time clause)', f: 'when / until / as soon as + present',
+    rule: 'After when, until, before, as soon as, if → Present Simple, even for the future.',
+    why: { 'will get': 'No "will" after "when". It\'s one of the most common mistakes in English!', "'m getting": 'After "when" we use the simple present form.' } },
+  { s: 'As soon as we ___ to SAP, reporting will be faster.', v: 'move', a: 'move', o: ['will move', 'moved'], clue: 'As soon as', t: 'Present Simple (time clause)', f: 'as soon as + present',
+    rule: 'After "as soon as", use Present Simple for the future.',
+    why: { 'will move': 'No "will" after "as soon as".', 'moved': 'This is about the future, so not the past.' } },
+  { s: 'If you ___ me the file today, I\'ll check it tonight.', v: 'send', a: 'send', o: ['will send', 'sent'], clue: 'I\'ll check it tonight', t: 'First conditional', f: 'If + present, will + verb',
+    rule: 'Real future condition: If + Present Simple, then will.',
+    why: { 'will send': 'No "will" in the "if" part.', 'sent': '"Sent" would make it a second conditional, for imaginary situations.' } },
+  { s: 'If I ___ more time, I would read more English books.', v: 'have', a: 'had', o: ['have', 'would have'], clue: 'I would', t: 'Second conditional', f: 'If + past, would + verb',
+    rule: 'Imaginary situation now: If + Past Simple, then would.',
+    why: { 'have': '"If I have…, I will…" is for real possibilities. "Would" tells you it\'s imaginary.', 'would have': 'Never "would" in the "if" part.' } },
+  { s: 'I ___ never ___ inside that hotel.', v: 'be', a: 'have / been', o: ['was / been', 'did / be'], clue: 'never', t: 'Present Perfect (experience)', f: 'have + never + past participle',
+    rule: 'Life experience up to now (ever / never) → Present Perfect.',
+    why: { 'was / been': '"I was never been" isn\'t a correct form. Say "I\'ve never been".', 'did / be': '"I did never be" isn\'t English.' } },
+  { s: 'She ___ to Prague last weekend.', v: 'drive', a: 'drove', o: ['has driven', 'drived'], clue: 'last weekend', t: 'Past Simple', f: 'irregular past: drive → drove',
+    rule: '"Last weekend" is a finished time → Past Simple.',
+    why: { 'has driven': 'No Present Perfect with "last weekend".', 'drived': '"Drive" is irregular: drive – drove – driven.' } },
+  { s: 'How long ___ you ___ this problem with your knee?', v: 'have', a: 'have / had', o: ['do / have', 'are / having'], clue: 'How long', t: 'Present Perfect', f: 'How long + have you + past participle',
+    rule: '"How long…?" about something that is still true → Present Perfect.',
+    why: { 'do / have': '"How long do you have…?" asks about the future, e.g. how much time is left.', 'are / having': '"Have" for a problem is a state, so no -ing.' } },
+  { s: 'Our orders ___ every month — capacity is full.', v: 'grow', a: 'are growing', o: ['grow up', 'are grow'], clue: 'every month — capacity is full', t: 'Present Continuous (trend)', f: 'am / is / are + -ing',
+    rule: 'A trend changing around now → Present Continuous.',
+    why: { 'grow up': '"Grow up" is only for people becoming adults.', 'are grow': 'After "are" you need the -ing form.' } },
+  { s: 'By the end of next year, we ___ the SAP project.', v: 'finish', a: 'will have finished', o: ['will finish already', 'finish'], clue: 'By the end of next year', t: 'Future Perfect', f: 'will have + past participle',
+    rule: '"By + a future time" → finished before then → Future Perfect.',
+    why: { 'will finish already': 'Word order and tense: say "will have finished".', 'finish': 'This needs a future form.' } },
+  { s: 'I ___ 40 in April.', v: 'be', a: "'ll be", o: ['have', "'m being"], clue: 'in April', t: 'will (future fact)', f: 'will + be + age',
+    rule: 'Age uses "be" in English, never "have".',
+    why: { 'have': '"Mám 40 let" → "I\'m 40", never "I have 40".', "'m being": '"Being" + age is not used.' } },
+  { s: 'When I was a child, I ___ to the mountains every winter.', v: 'go', a: 'used to go', o: ['was used to go', 'am used to going'], clue: 'every winter', t: 'used to (past habit)', f: 'used to + verb',
+    rule: '"Used to + verb" = a past habit that is not true now.',
+    why: { 'was used to go': '"Be used to" means "be familiar with" and takes -ing. For past habits just say "used to go".', 'am used to going': 'This means you are familiar with it now, not a past habit.' } },
+  { s: 'You ___ really helpful last week, thank you!', v: 'be', a: 'were', o: ['was', 'been'], clue: 'You', t: 'Past Simple of "be"', f: 'I / he / she was · you / we / they were',
+    rule: '"You" always takes "were", even for one person.',
+    why: { 'was': '"You was" isn\'t correct, even when talking to one person.', 'been': '"Been" needs "have": "you have been".' } },
+  { s: 'My daughter ___ to speak English at home.', v: 'want', a: 'wants', o: ['want', 'is wanting'], clue: 'My daughter', t: 'Present Simple (he / she / it)', f: 'he / she / it + verb-s',
+    rule: 'He / she / it → add -s in Present Simple.',
+    why: { 'want': 'You forgot the -s for "she".', 'is wanting': '"Want" is a state verb, so no -ing.' } },
+  { s: 'In October we ___ more orders than we could deliver.', v: 'confirm', a: 'confirmed', o: ['confirm', 'have confirm'], clue: 'In October', t: 'Past Simple', f: 'verb + -ed',
+    rule: 'Finished past period → Past Simple.',
+    why: { 'confirm': 'Present Simple — but October is in the past.', 'have confirm': 'Present Perfect needs the past participle (and not with "In October").' } },
+];
+
+const PATTERN = [
+  { s: "I'm looking forward to ___ you.", v: 'see', a: 'seeing', o: ['see', 'saw'], clue: 'looking forward to', t: 'look forward to + -ing', f: 'look forward to + -ing',
+    rule: 'In "look forward to", "to" is a preposition, so -ing comes next.', why: { 'see': 'This was your December slip! "to" here is not part of the verb, so use -ing.', 'saw': 'You need the -ing form here.' } },
+  { s: 'I enjoy ___ with my colleagues.', v: 'chat', a: 'chatting', o: ['to chat', 'chat'], clue: 'enjoy', t: 'enjoy + -ing', f: 'enjoy + -ing',
+    rule: 'enjoy, avoid, finish, suggest, mind, keep → -ing.', why: { 'to chat': '"Enjoy" never takes "to".', 'chat': 'You need -ing after "enjoy".' } },
+  { s: 'We decided ___ the delivery until January.', v: 'move', a: 'to move', o: ['moving', 'move'], clue: 'decided', t: 'decide + to', f: 'decide + to + verb',
+    rule: 'decide, plan, want, need, hope, offer, promise, manage → to + verb.', why: { 'moving': '"Decide" takes "to + verb".', 'move': 'You need "to" after "decide".' } },
+  { s: 'She suggested ___ the meeting.', v: 'cancel', a: 'cancelling', o: ['to cancel', 'cancel'], clue: 'suggested', t: 'suggest + -ing', f: 'suggest + -ing',
+    rule: '"Suggest" + -ing (or "suggest that we…").', why: { 'to cancel': 'Never "suggest to do".', 'cancel': 'Use -ing after "suggest".' } },
+  { s: 'Two colleagues offered ___ me.', v: 'help', a: 'to help', o: ['helping', 'help'], clue: 'offered', t: 'offer + to', f: 'offer + to + verb',
+    rule: '"Offer" takes "to + verb".', why: { 'helping': '"Offer helping" isn\'t correct.', 'help': 'You need "to" after "offer".' } },
+  { s: 'We need to avoid ___ blunt emails.', v: 'send', a: 'sending', o: ['to send', 'send'], clue: 'avoid', t: 'avoid + -ing', f: 'avoid + -ing',
+    rule: '"Avoid" always takes -ing.', why: { 'to send': '"Avoid to send" isn\'t correct.', 'send': 'You need -ing after "avoid".' } },
+  { s: 'Did you manage ___ the invoices on time?', v: 'finish', a: 'to finish', o: ['finishing', 'finish'], clue: 'manage', t: 'manage + to', f: 'manage + to + verb',
+    rule: '"Manage" (= succeed) takes "to + verb".', why: { 'finishing': '"Manage finishing" isn\'t correct.', 'finish': 'You need "to" after "manage".' } },
+  { s: 'I have problems ___ because of my knee.', v: 'walk', a: 'walking', o: ['to walk', 'walk'], clue: 'have problems', t: 'have problems + -ing', f: 'have problems / difficulty + -ing',
+    rule: '"Have problems / difficulty / trouble" + -ing.', why: { 'to walk': '"Problems to walk" is a direct translation. Use -ing.', 'walk': 'You need -ing here.' } },
+  { s: 'I spent two hours ___ my things to the new office.', v: 'move', a: 'moving', o: ['to move', 'move'], clue: 'spent two hours', t: 'spend time + -ing', f: 'spend + time + -ing',
+    rule: '"Spend (time / money)" + -ing.', why: { 'to move': '"Spend time to do" isn\'t correct.', 'move': 'You need -ing after "spend two hours".' } },
+  { s: "We aren't used to ___ in a small flat.", v: 'live', a: 'living', o: ['live', 'lived'], clue: 'used to', t: 'be used to + -ing', f: 'be used to + -ing',
+    rule: '"Be used to" (= be familiar with) + -ing.', why: { 'live': 'This was your December slip! With "be used to" the "to" is a preposition, so use -ing.', 'lived': 'You need -ing.' } },
+  { s: 'She\'s very good at ___ calm.', v: 'stay', a: 'staying', o: ['to stay', 'stay'], clue: 'good at', t: 'preposition + -ing', f: 'at / in / about / of / for + -ing',
+    rule: 'After a preposition (at, in, about, of, for, without) → -ing.', why: { 'to stay': 'After "at" you can\'t use "to".', 'stay': 'You need -ing after a preposition.' } },
+  { s: "Don't forget ___ the file.", v: 'send', a: 'to send', o: ['sending', 'send'], clue: "Don't forget", t: 'forget + to', f: 'forget + to + verb (a future task)',
+    rule: '"Don\'t forget to do" = remember a task.', why: { 'sending': '"Forget sending" means forgetting a past memory.', 'send': 'You need "to".' } },
+  { s: "I'd prefer ___ early tonight.", v: 'go to bed', a: 'to go to bed', o: ['going to bed', 'go to bed'], clue: "I'd prefer", t: 'would prefer + to', f: 'would prefer + to + verb',
+    rule: '"Would prefer" takes "to + verb".', why: { 'going to bed': 'With "would prefer" use "to".', 'go to bed': 'You need "to" after "would prefer".' } },
+  { s: 'He promised ___ the report by Friday.', v: 'send', a: 'to send', o: ['sending', 'send'], clue: 'promised', t: 'promise + to', f: 'promise + to + verb',
+    rule: '"Promise" takes "to + verb".', why: { 'sending': '"Promise sending" isn\'t correct.', 'send': 'You need "to".' } },
+  { s: 'Would you mind ___ the door?', v: 'close', a: 'closing', o: ['to close', 'close'], clue: 'mind', t: 'mind + -ing', f: 'mind + -ing',
+    rule: '"Would you mind…?" + -ing (a polite request).', why: { 'to close': '"Mind to close" isn\'t correct.', 'close': 'You need -ing.' } },
+  { s: 'I want ___ how to use Copilot for tables.', v: 'learn', a: 'to learn', o: ['learning', 'to teach'], clue: 'want', t: 'want + to', f: 'want + to + verb',
+    rule: '"Want" takes "to + verb". And "učit se" = learn!', why: { 'learning': '"Want learning" isn\'t correct.', 'to teach': '"Teach" = give knowledge to someone else. "Learn" is what you do.' } },
+  { s: 'Can you help me ___ this email?', v: 'write', a: 'write', o: ['writing', 'to writing'], clue: 'help me', t: 'help + (to) verb', f: 'help + someone + (to) verb',
+    rule: '"Help someone (to) do" — "to" is optional.', why: { 'writing': '"Help me writing" isn\'t correct.', 'to writing': 'Never "to + -ing" here.' } },
+  { s: 'Let me ___ the numbers first.', v: 'check', a: 'check', o: ['to check', 'checking'], clue: 'Let me', t: 'let / make + verb', f: 'let / make + someone + verb (no "to")',
+    rule: '"Let" and "make" take the base verb with no "to".', why: { 'to check': 'Never "let me to…".', 'checking': 'You need the base verb.' } },
+];
+
+// Irregular verbs: base, past simple(s), past participle(s), Czech meaning
+const IRREG = [
+  ['be','was/were','been','být'],['begin','began','begun','začít'],['bring','brought','brought','přinést'],
+  ['buy','bought','bought','koupit'],['catch','caught','caught','chytit'],['choose','chose','chosen','vybrat si'],
+  ['come','came','come','přijít'],['do','did','done','dělat'],['drink','drank','drunk','pít'],
+  ['drive','drove','driven','řídit'],['eat','ate','eaten','jíst'],['fall','fell','fallen','spadnout'],
+  ['feel','felt','felt','cítit (se)'],['find','found','found','najít'],['fly','flew','flown','letět'],
+  ['forget','forgot','forgotten','zapomenout'],['get','got','got|gotten','dostat'],['give','gave','given','dát'],
+  ['go','went','gone','jít / jet'],['grow','grew','grown','růst'],['have','had','had','mít'],
+  ['hear','heard','heard','slyšet'],['hold','held','held','držet'],['keep','kept','kept','nechat si / udržet'],
+  ['know','knew','known','vědět / znát'],['lead','led','led','vést'],['learn','learnt|learned','learnt|learned','učit se'],
+  ['leave','left','left','odejít / nechat'],['lend','lent','lent','půjčit (komu)'],['lose','lost','lost','ztratit / prohrát'],
+  ['make','made','made','udělat / vyrobit'],['meet','met','met','potkat'],['pay','paid','paid','zaplatit'],
+  ['put','put','put','dát / položit'],['read','read','read','číst'],['ring','rang','rung','zazvonit'],
+  ['run','ran','run','běžet'],['say','said','said','říct'],['see','saw','seen','vidět'],
+  ['sell','sold','sold','prodat'],['send','sent','sent','poslat'],['sit','sat','sat','sedět'],
+  ['sleep','slept','slept','spát'],['speak','spoke','spoken','mluvit'],['spend','spent','spent','utratit / strávit'],
+  ['stand','stood','stood','stát'],['swim','swam','swum','plavat'],['take','took','taken','vzít'],
+  ['teach','taught','taught','učit (někoho)'],['tell','told','told','říct (komu)'],['think','thought','thought','myslet'],
+  ['throw','threw','thrown','hodit'],['understand','understood','understood','rozumět'],['wake','woke','woken','probudit (se)'],
+  ['wear','wore','worn','nosit (oblečení)'],['win','won','won','vyhrát'],['write','wrote','written','psát'],
+  ['break','broke','broken','rozbít'],['build','built','built','postavit'],['cost','cost','cost','stát (cena)'],
+  ['cut','cut','cut','říznout'],['hurt','hurt','hurt','bolet / zranit'],['let','let','let','nechat / dovolit'],
+  ['set','set','set','nastavit'],['shut','shut','shut','zavřít'],['show','showed','shown','ukázat'],
+];
+
+/* ========================================================= */
+const KEY = 'dominika_verbs_v1';
+let S = { mistakes: [], seen: {}, right: {}, streak: 0, lastDay: null };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const day = (d = new Date()) => d.toISOString().slice(0, 10);
+
+function load() { try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+// Build a unified item list with stable ids
+const ITEMS = [
+  ...TENSE.map((q, i) => ({ ...q, id: 't' + i, kind: 'tense' })),
+  ...PATTERN.map((q, i) => ({ ...q, id: 'p' + i, kind: 'pattern' })),
+  ...IRREG.map((v, i) => ({ id: 'i' + i, kind: 'irregular', base: v[0], past: v[1].split('|'), pp: v[2].split('|'), cz: v[3] })),
+];
+const byId = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+
+/* ---------- sound & speech ---------- */
+let ac;
+function tone(ok) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime;
+    (ok ? [[587, 0], [880, .08]] : [[220, 0]]).forEach(([f, d]) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = ok ? 'sine' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.07, t + d); g.gain.exponentialRampToValueAtTime(.001, t + d + .2);
+      o.connect(g); g.connect(ac.destination); o.start(t + d); o.stop(t + d + .22);
+    });
+  } catch (e) {}
+  if (navigator.vibrate) try { navigator.vibrate(ok ? 12 : [25, 40, 25]); } catch (e) {}
+}
+function say(text) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB'; u.rate = .92;
+  const v = speechSynthesis.getVoices().find(v => v.lang === 'en-GB');
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- home ---------- */
+function show(id) { ['home', 'quiz', 'results'].forEach(x => $(x).classList.toggle('hidden', x !== id)); window.scrollTo(0, 0); }
+function goHome() { renderHome(); show('home'); }
+
+function renderHome() {
+  if (S.lastDay && S.lastDay !== day() && S.lastDay !== day(new Date(Date.now() - 864e5))) S.streak = 0;
+  $('streak').textContent = S.streak;
+  const h = new Date().getHours();
+  $('hello').textContent = (h < 12 ? 'Dobré ráno' : h < 18 ? 'Ahoj' : 'Dobrý večer') + ', Dominika 👋';
+  ['tense', 'irregular', 'pattern'].forEach(k => {
+    const all = ITEMS.filter(x => x.kind === k), done = all.filter(x => S.right[x.id]).length;
+    $('m-' + k).innerHTML = `${done}/${all.length}<div class="bar"><i style="width:${Math.round(done / all.length * 100)}%"></i></div>`;
+  });
+  const n = S.mistakes.length;
+  $('mistakes-btn').classList.toggle('hidden', n === 0);
+  $('m-mistakes').textContent = n;
+}
+
+function resetAll() {
+  if (!confirm('Reset all progress on this phone?')) return;
+  S = { mistakes: [], seen: {}, right: {}, streak: 0, lastDay: null }; save(); renderHome();
+}
+
+/* ---------- round ---------- */
+let R = null;
+
+function pick(list, n) {
+  // unseen / wrong first, then the rest
+  return shuffle(list).sort((a, b) => (S.right[a.id] ? 1 : 0) - (S.right[b.id] ? 1 : 0)).slice(0, n);
+}
+
+function start(mode) {
+  let q;
+  if (mode === 'mistakes') q = shuffle(S.mistakes.map(id => byId[id]).filter(Boolean)).slice(0, 10);
+  else if (mode === 'mixed') {
+    const mist = shuffle(S.mistakes.map(id => byId[id]).filter(Boolean)).slice(0, 2);
+    const rest = ITEMS.filter(x => !mist.includes(x));
+    q = shuffle([...mist, ...pick(rest.filter(x => x.kind === 'tense'), 4), ...pick(rest.filter(x => x.kind === 'irregular'), 2), ...pick(rest.filter(x => x.kind === 'pattern'), 2)]).slice(0, 10);
+    while (q.length < 10) q.push(pick(ITEMS.filter(x => !q.includes(x)), 1)[0]);
+  } else q = pick(ITEMS.filter(x => x.kind === mode), 10);
+  if (!q.length) return start('mixed');
+  R = { mode, queue: q, base: q.length, i: 0, results: [], wrongLog: [], retried: new Set(), answered: false };
+  show('quiz');
+  render();
+}
+
+function renderDots() {
+  const d = $('dots'); d.innerHTML = '';
+  for (let k = 0; k < R.base; k++) {
+    const i = document.createElement('i');
+    const r = R.results[k];
+    i.className = r === true ? 'ok' : r === false ? 'bad' : k === Math.min(R.i, R.base - 1) && R.i < R.base ? 'now' : '';
+    d.appendChild(i);
+  }
+  const extra = R.i >= R.base;
+  $('count').textContent = extra ? 'Second try ↻' : `${R.i + 1} / ${R.base}`;
+}
+
+function render() {
+  R.answered = false;
+  renderDots();
+  const it = R.queue[R.i];
+  it.kind === 'irregular' ? renderIrregular(it) : renderChoice(it);
+}
+
+function sentenceHTML(it, filled, highlight) {
+  let s = esc(it.s);
+  if (highlight && it.clue) {
+    const c = esc(it.clue);
+    s = s.replace(c, `<mark class="clue">${c}</mark>`);
+  }
+  const parts = filled ? (filled.includes(' / ') && s.split('___').length === 3 ? filled.split(' / ') : [filled]) : null;
+  let k = 0;
+  s = s.replace(/___/g, () => parts ? `<span class="fill">${esc(parts[Math.min(k++, parts.length - 1)])}</span>` : '<span class="blank">&nbsp;</span>');
+  if (!filled && it.v) s += ` <span class="verb-hint">(${esc(it.v)})</span>`;
+  return s;
+}
+function plain(it, ans) {
+  const parts = ans.includes(' / ') ? ans.split(' / ') : [ans]; let k = 0;
+  return it.s.replace(/___/g, () => parts[Math.min(k++, parts.length - 1)]);
+}
+
+function renderChoice(it) {
+  const opts = shuffle([it.a, ...it.o]);
+  $('stage').innerHTML = `
+    <div class="card">
+      <div class="card-top"><span class="tag">${it.kind === 'tense' ? '⏳ Choose the tense' : '🔀 -ing or to?'}</span>
+        <button class="listen" aria-label="Listen" onclick="say(plain(R.queue[R.i], R.answered ? R.queue[R.i].a : '…'))">🔊</button></div>
+      <p class="sentence" id="sent">${sentenceHTML(it)}</p>
+    </div>
+    <div class="opts" id="opts">
+      ${opts.map((o, k) => `<button class="opt" data-o="${esc(o)}" onclick="answer(this)"><span class="k">${k + 1}</span><span>${esc(o)}</span><span class="m"></span></button>`).join('')}
+    </div>
+    <div id="fb"></div>`;
+}
+
+function answer(btn) {
+  if (R.answered) return;
+  R.answered = true;
+  const it = R.queue[R.i], chosen = btn.dataset.o, ok = chosen === it.a;
+  document.querySelectorAll('.opt').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.o === it.a) { b.classList.add('right'); b.querySelector('.m').textContent = '✓'; }
+    else if (b === btn) { b.classList.add('wrong'); b.querySelector('.m').textContent = '✗'; }
+    else b.classList.add('dim');
+  });
+  $('sent').innerHTML = sentenceHTML(it, it.a, true);
+  record(it, ok, chosen, it.a);
+  tone(ok);
+  const why = !ok && it.why && it.why[chosen];
+  $('fb').innerHTML = ok ? `
+    <div class="fb ok">
+      <h3>✓ ${praise()}</h3>
+      <p class="explain">${esc(it.rule)}</p>
+      ${it.clue ? `<p class="explain"><span class="label">The clue</span>“${esc(it.clue)}”</p>` : ''}
+      <span class="formula">${esc(it.t)} · ${esc(it.f)}</span>
+      ${nextBtn()}
+    </div>` : `
+    <div class="fb bad">
+      <h3>✗ Not quite. Here's why</h3>
+      <div class="compare">
+        <div class="you"><small>You chose</small><s>${esc(chosen)}</s></div>
+        <div class="right"><small>Correct</small><b>${esc(it.a)}</b></div>
+      </div>
+      ${why ? `<p class="explain"><span class="label">Why not “${esc(chosen)}”?</span>${esc(why)}</p>` : ''}
+      <p class="explain"><span class="label">The rule</span>${esc(it.rule)}</p>
+      ${it.clue ? `<p class="explain"><span class="label">Look for the clue</span>“${esc(it.clue)}” (highlighted above)</p>` : ''}
+      <span class="formula">${esc(it.t)} · ${esc(it.f)}</span>
+      ${retryNote(it)}
+      ${nextBtn()}
+    </div>`;
+  focusNext();
+}
+
+/* ---------- irregular verbs (typing) ---------- */
+function renderIrregular(it) {
+  $('stage').innerHTML = `
+    <div class="card">
+      <div class="card-top"><span class="tag">✍️ Irregular verbs</span>
+        <button class="listen" aria-label="Listen" onclick="say(R.answered ? '${esc(it.base)}, ${esc(it.past[0])}, ${esc(it.pp[0])}' : '${esc(it.base)}')">🔊</button></div>
+      <p class="irr-base">${esc(it.base)}</p>
+      <p class="irr-cz">🇨🇿 ${esc(it.cz)}</p>
+      <form id="irr" onsubmit="event.preventDefault(); checkIrregular()" autocomplete="off">
+        <label class="field"><span>Past simple · Yesterday I…</span>
+          <input id="in1" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="e.g. went"></label>
+        <label class="field"><span>Past participle · I have…</span>
+          <input id="in2" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="e.g. gone"></label>
+        <button class="start check" type="submit">Check</button>
+      </form>
+    </div>
+    <div id="fb"></div>`;
+  $('in1').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('in2').focus(); } });
+  setTimeout(() => $('in1').focus({ preventScroll: true }), 60);
+}
+
+const norm = s => s.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ');
+function regularise(base) {
+  if (/e$/.test(base)) return base + 'd';
+  if (/[^aeiou]y$/.test(base)) return base.slice(0, -1) + 'ied';
+  return base + 'ed';
+}
+function lev(a, b) {
+  const m = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) m[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return m[a.length][b.length];
+}
+function diffHTML(typed, target) {
+  // mark letters of the target that differ from what was typed (position-based, good enough for short words)
+  let you = '', right = '';
+  const n = Math.max(typed.length, target.length);
+  for (let i = 0; i < n; i++) {
+    const a = typed[i] || '', b = target[i] || '';
+    you += a ? (a === b ? esc(a) : `<span class="x">${esc(a)}</span>`) : '';
+    right += b ? (a === b ? esc(b) : `<span class="y">${esc(b)}</span>`) : '';
+  }
+  return { you, right };
+}
+function feedbackFor(typed, answers, base, label) {
+  const t = norm(typed);
+  const okList = answers.flatMap(a => a.split('/')).map(norm);
+  if (okList.includes(t)) return { ok: true };
+  const target = answers[0];
+  let msg;
+  if (!t) msg = `You left it empty. The ${label} of <b>${esc(base)}</b> is <b>${esc(target)}</b>.`;
+  else if (t === regularise(base) || t === base + 'ed') msg = `“${esc(t)}” isn't a word. <b>${esc(base)}</b> is irregular, so it doesn't take -ed.`;
+  else if (t === norm(base)) msg = `That's the base form. The ${label} changes: <b>${esc(target)}</b>.`;
+  else if (okList.some(a => lev(t, a) <= 2)) msg = `So close, it's just the spelling.`;
+  else msg = `The ${label} of <b>${esc(base)}</b> is <b>${esc(target)}</b>.`;
+  const best = okList.slice().sort((a, b) => lev(t, a) - lev(t, b))[0];
+  return { ok: false, msg, diff: t ? diffHTML(t, best) : null, target: answers.join(' / ').replace(/\|/g, ' / ') };
+}
+
+function checkIrregular() {
+  if (R.answered) return;
+  R.answered = true;
+  const it = R.queue[R.i];
+  const f1 = feedbackFor($('in1').value, it.past, it.base, 'past simple');
+  const f2 = feedbackFor($('in2').value, it.pp, it.base, 'past participle');
+  $('in1').classList.add(f1.ok ? 'ok' : 'bad'); $('in2').classList.add(f2.ok ? 'ok' : 'bad');
+  $('in1').readOnly = $('in2').readOnly = true;
+  document.querySelector('#irr button').classList.add('hidden');
+  const ok = f1.ok && f2.ok;
+  const correct = `${it.base} – ${it.past.join('/')} – ${it.pp.join('/')}`;
+  record(it, ok, `${$('in1').value.trim() || '—'} / ${$('in2').value.trim() || '—'}`, `${it.past.join('/')} / ${it.pp.join('/')}`);
+  tone(ok);
+  const part = (f, name) => f.ok ? '' : `
+      <div class="compare">
+        <div class="you"><small>${name}</small><span class="diff">${f.diff ? f.diff.you : '—'}</span></div>
+        <div class="right"><small>Correct</small><span class="diff">${f.diff ? f.diff.right : esc(f.target)}</span></div>
+      </div>
+      <p class="explain">${f.msg}</p>`;
+  $('fb').innerHTML = ok ? `
+    <div class="fb ok"><h3>✓ ${praise()}</h3>
+      <span class="formula">${esc(correct)}</span>${nextBtn()}</div>` : `
+    <div class="fb bad"><h3>✗ Let's fix it</h3>
+      ${part(f1, 'Past simple')}${part(f2, 'Participle')}
+      <span class="formula">Remember: ${esc(correct)}</span>
+      ${retryNote(it)}${nextBtn()}</div>`;
+  focusNext();
+}
+
+/* ---------- shared ---------- */
+const PRAISE = ['Correct!', 'Perfect!', 'Exactly!', 'Well done!', 'Spot on!', 'Brilliant!'];
+const praise = () => PRAISE[Math.random() * PRAISE.length | 0];
+const nextBtn = () => `<button class="next" id="next" onclick="next()">${R.i + 1 >= R.queue.length ? 'See my results' : 'Continue →'}</button>`;
+const retryNote = () => R.justQueued ? `<p class="again-note">↻ This one will come back at the end of the round.</p>` : '';
+function focusNext() { setTimeout(() => { const n = $('next'); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, 80); }
+
+function record(it, ok, yours, right) {
+  R.justQueued = false;
+  if (R.i < R.base) R.results[R.i] = ok;
+  S.seen[it.id] = (S.seen[it.id] || 0) + 1;
+  if (ok) {
+    S.right[it.id] = true;
+    // a retry straight after the explanation doesn't count — it must be right in a later round
+    if (R.i < R.base) S.mistakes = S.mistakes.filter(x => x !== it.id);
+  } else {
+    delete S.right[it.id];
+    if (!S.mistakes.includes(it.id)) S.mistakes.push(it.id);
+    if (R.i < R.base) R.wrongLog.push({ it, yours, right });
+    if (!R.retried.has(it.id)) { R.retried.add(it.id); R.queue.push(it); R.justQueued = true; }
+  }
+  if (S.lastDay !== day()) { S.streak = S.lastDay === day(new Date(Date.now() - 864e5)) ? S.streak + 1 : 1; S.lastDay = day(); }
+  $('streak').textContent = S.streak;
+  save();
+  renderDots();
+}
+
+function next() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (R.i + 1 < R.queue.length) { R.i++; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else results();
+}
+
+function results() {
+  const score = R.results.filter(x => x).length, n = R.base;
+  const msg = score === n ? ['Perfect round! 🎉', 'Every single verb was right.']
+            : score >= n * .7 ? ['Great work! 💪', 'Just a few to polish. Check them below.']
+            : ['Good practice 🙂', 'These are exactly the ones to learn. Read the corrections below.'];
+  $('results').innerHTML = `
+    <div class="card result-hero">
+      <div class="big">${score}/${n}</div>
+      <h2>${msg[0]}</h2><p>${msg[1]}</p>
+    </div>
+    ${R.wrongLog.length ? `<div class="section-title">Your corrections</div><div class="review">${R.wrongLog.map(w => `
+      <div class="item">${w.it.kind === 'irregular'
+        ? `<b>${esc(w.it.base)}</b>: you wrote <s>${esc(w.yours)}</s> → <b>${esc(w.right)}</b>`
+        : `${esc(plain(w.it, w.it.a)).replace(esc(w.it.a.split(' / ')[0]), `<b>${esc(w.it.a.split(' / ')[0])}</b>`)}<p>Not “${esc(w.yours)}”. ${esc(w.it.rule)}</p>`}</div>`).join('')}</div>` : ''}
+    <div class="row">
+      ${S.mistakes.length ? `<button class="start" onclick="start('mistakes')">🎯 Practise my mistakes (${S.mistakes.length})</button>` : ''}
+      <button class="${S.mistakes.length ? 'ghost' : 'start'}" onclick="start('${R.mode === 'mistakes' ? 'mixed' : R.mode}')">▶ Another 10</button>
+      <button class="ghost" onclick="goHome()">Home</button>
+    </div>`;
+  show('results');
+  if (score >= n * .7) confetti();
+}
+
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'confetti';
+  const cols = ['#245c46', '#d9a441', '#b4472f', '#11457e', '#e4f1ea'];
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.background = cols[i % cols.length];
+    p.style.animationDelay = Math.random() * .5 + 's';
+    p.style.animationDuration = 1.2 + Math.random() * .9 + 's';
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 2600);
+}
+
+document.addEventListener('keydown', e => {
+  if ($('quiz').classList.contains('hidden')) return;
+  if (!R.answered && /^[1-3]$/.test(e.key) && document.activeElement.tagName !== 'INPUT') {
+    const b = document.querySelectorAll('.opt')[+e.key - 1]; if (b) b.click();
+  } else if (R.answered && e.key === 'Enter' && document.activeElement.id !== 'next') { e.preventDefault(); next(); }
+});
+
+load();
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+renderHome();
+</script>
+</body>
+</html>
