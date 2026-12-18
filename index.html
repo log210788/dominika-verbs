@@ -306,6 +306,46 @@ const TENSE = [
   { s: 'In October we ___ more orders than we could deliver.', v: 'confirm', a: 'confirmed', o: ['confirm', 'have confirm'], clue: 'In October', t: 'Past Simple', f: 'verb + -ed',
     rule: 'Finished past period → Past Simple.',
     why: { 'confirm': 'Present Simple — but October is in the past.', 'have confirm': 'Present Perfect needs the past participle (and not with "In October").' } },
+  // ===== Added 19 Dec 2026: real slips from the 7 Dec lesson + future forms & time clauses =====
+  { s: 'She has a fever again, so tonight ___ a bit hard.', v: 'be', a: 'is going to be', o: ['will be maybe', 'is'], clue: 'She has a fever again', t: 'going to (prediction from evidence)', f: 'am / is / are + going to + verb',
+    rule: 'You can see the evidence now (the fever) → "going to". Not sure? Say "might be".',
+    why: { 'will be maybe': 'You said "tonight maybe will be a little hard". "Maybe will" / "will be maybe" is Czech word order (možná bude). Say "is going to be" (evidence) or "might be" (not sure).', 'is': 'Present Simple means it is hard now or always. Tonight is in the future.' } },
+  { s: 'I want to catch some sleep before she ___ up again.', v: 'wake', a: 'wakes', o: ['will wake', 'is waking'], clue: 'before she', t: 'Present Simple (time clause)', f: 'before / when / until / as soon as + present',
+    rule: 'After before, when, until, after, as soon as → Present Simple, even for the future.',
+    why: { 'will wake': 'You said "before she will wake up". Czech says "než se vzbudí" (future), but English never uses "will" after "before".', 'is waking': 'After "before" use the simple form: "before she wakes up".' } },
+  { s: 'If we ___ this customer, it will be really bad for our revenue.', v: 'lose', a: 'lose', o: ['will lose', 'lost'], clue: 'it will be really bad', t: 'First conditional', f: 'If + present, will + verb',
+    rule: 'Real future possibility: If + Present Simple, then will. Only ONE "will", in the result part.',
+    why: { 'will lose': 'You said "if we will lose him, it will be really bad". Czech uses future twice (když ho ztratíme, bude to…), English uses "will" only in the result.', 'lost': '"If we lost…, it would be…" is the imaginary second conditional. Here the result says "will", so use the present.' } },
+  { s: '___ 450 people at the Christmas ball.', v: 'be', a: 'There will be', o: ['They will be', 'It will be'], clue: '450 people', t: 'there will be (future)', f: 'there will be + noun',
+    rule: 'To say something exists or happens (bude tam…) → "There will be". "They will be" needs specific people you already mentioned.',
+    why: { 'They will be': 'You said "they will be 450 people". "They" = specific people (They will be tired). To say how many people come, use "There will be".', 'It will be': '"It will be" describes a thing: "It will be fun." For a number of people, say "There will be".' } },
+  { s: 'My daughter ___ back at school for only a week, and she is sick again.', v: 'be', a: 'has been', o: ['was', 'is'], clue: 'for only a week', t: 'Present Perfect', f: 'have / has + been',
+    rule: 'A period that started in the past and continues now ("for only a week", and still now) → Present Perfect.',
+    why: { 'was': 'You said "she was just one week in school". "Was" means the week is finished and she isn\'t at school any more.', 'is': '"Is … for a week" is the Czech pattern (je tam týden). English needs "has been … for".' } },
+  { s: 'So far this year we ___ more than 200 new people.', v: 'hire', a: 'have hired', o: ['hired', 'hire'], clue: 'So far this year', t: 'Present Perfect', f: 'have / has + past participle',
+    rule: '"So far / already / this year (not finished)" connect the past with now → Present Perfect.',
+    why: { 'hired': 'You said "we already hired more than 200 people". In British English "so far" and "already" go with "have hired", because the year is not finished.', 'hire': 'Present Simple is for routines. This is the result up to now.' } },
+  { s: 'Usually I ___ small dinners with customers, five to ten people.', v: 'attend', a: 'attend', o: ['am attending', 'am attend'], clue: 'Usually', t: 'Present Simple', f: 'verb (he / she + -s)',
+    rule: 'Routines (usually, often, every month) → Present Simple.',
+    why: { 'am attending': 'You said "Usually … I\'m attending just dinners". Present Continuous is for now or a temporary situation, not "usually".', 'am attend': 'Never "am + base verb". Just "I attend".' } },
+  { s: 'I expect the company ___ at the end of 2027.', v: 'sell', a: 'will be sold', o: ['will sell', 'will be sell'], clue: 'the company', t: 'Future passive', f: 'will be + past participle',
+    rule: 'The company doesn\'t sell itself, the owners sell it → passive: will be + past participle.',
+    why: { 'will sell': '"The company will sell" means the company sells something (products). Here somebody sells the company.', 'will be sell': 'After "be" you need the past participle: sold.' } },
+  { s: 'The ball ___ at 7 pm tomorrow. It\'s on the invitation.', v: 'start', a: 'starts', o: ['will starting', 'start'], clue: "It's on the invitation", t: 'Present Simple (timetable)', f: 'verb (he / she / it + -s)',
+    rule: 'Official times and timetables (programmes, invitations, trains) → Present Simple, even for the future.',
+    why: { 'will starting': 'Never "will + -ing" here. It\'s "will start" or, for a timetable, "starts".', 'start': '"The ball" = it → add -s: starts.' } },
+  { s: 'I hope the fever ___ back tonight.', v: 'not come', a: "won't come", o: ['will be not', 'will not to come'], clue: 'I hope', t: 'will / won\'t (hope about the future)', f: "won't + verb",
+    rule: 'The negative of will is "won\'t" (will not) + verb. "Not" goes straight after "will".',
+    why: { 'will be not': 'You said "if the fever will be not back". "Not" goes after "will": "won\'t be back" or "won\'t come back".', 'will not to come': 'No "to" after "will": "will not come".' } },
+  { s: 'I can\'t relax until all the invoices ___ out.', v: 'be', a: 'are', o: ['will be', 'were'], clue: 'until', t: 'Present Simple (time clause)', f: 'until + present',
+    rule: 'After "until" → Present Simple for the future.',
+    why: { 'will be': 'No "will" after "until", the same rule as "when", "before" and "as soon as".', 'were': 'This is about the future, so not the past.' } },
+  { s: 'I\'ve decided: next year I ___ AI for my tables every week.', v: 'use', a: 'am going to use', o: ["'ll use maybe", 'use'], clue: "I've decided", t: 'going to (plan / intention)', f: 'am / is / are + going to + verb',
+    rule: 'A decision you made before speaking (a plan) → "going to". "Will" is for a decision made right now.',
+    why: { "'ll use maybe": '"Maybe" at the end sounds Czech, and "will" is for a quick decision now. You\'ve already decided, so: "I\'m going to use".', 'use': 'Present Simple is for routines now, not a plan for next year.' } },
+  { s: 'I think 2027 ___ the top of the cycle.', v: 'be', a: 'will be', o: ['is being', 'is going be'], clue: 'I think', t: 'will (prediction / opinion)', f: 'I think + will + verb',
+    rule: 'A prediction based on your opinion (I think, I expect, probably) → will.',
+    why: { 'is being': '"Be" is a state here, so no -ing.', 'is going be': 'You need "to": "is going to be".' } },
 ];
 
 const PATTERN = [
@@ -345,6 +385,13 @@ const PATTERN = [
     rule: '"Help someone (to) do" — "to" is optional.', why: { 'writing': '"Help me writing" isn\'t correct.', 'to writing': 'Never "to + -ing" here.' } },
   { s: 'Let me ___ the numbers first.', v: 'check', a: 'check', o: ['to check', 'checking'], clue: 'Let me', t: 'let / make + verb', f: 'let / make + someone + verb (no "to")',
     rule: '"Let" and "make" take the base verb with no "to".', why: { 'to check': 'Never "let me to…".', 'checking': 'You need the base verb.' } },
+  // ===== Added 19 Dec 2026 =====
+  { s: 'I need to stop ___ that I don\'t know how to do it.', v: 'think', a: 'thinking', o: ['to think', 'think'], clue: 'stop', t: 'stop + -ing', f: 'stop + -ing (= no more)',
+    rule: '"Stop doing" = you don\'t do it any more. "Stop to do" = you stop one thing in order to do something else.', why: { 'to think': '"Stop to think" means you pause in order to think. You want to stop the thinking itself, so "stop thinking".', 'think': 'You need -ing after "stop".' } },
+  { s: 'Because of capacity, we refused ___ some new projects.', v: 'accept', a: 'to accept', o: ['accepting', 'accept'], clue: 'refused', t: 'refuse + to', f: 'refuse + to + verb',
+    rule: '"Refuse" takes "to + verb" (like decide, agree, promise).', why: { 'accepting': '"Refuse accepting" isn\'t correct.', 'accept': 'You need "to" after "refuse".' } },
+  { s: 'Can I ask the AI how ___ the AI?', v: 'use', a: 'to use', o: ['use', 'using'], clue: 'how', t: 'question word + to', f: 'how / what / where + to + verb',
+    rule: 'After how, what, where, when (= the way to do it) → to + verb. You said this perfectly on 7 December!', why: { 'use': '"How use" is missing "to".', 'using': 'After "how" use "to + verb", not -ing.' } },
 ];
 
 // Irregular verbs: base, past simple(s), past participle(s), Czech meaning
@@ -371,6 +418,9 @@ const IRREG = [
   ['break','broke','broken','rozbít'],['build','built','built','postavit'],['cost','cost','cost','stát (cena)'],
   ['cut','cut','cut','říznout'],['hurt','hurt','hurt','bolet / zranit'],['let','let','let','nechat / dovolit'],
   ['set','set','set','nastavit'],['shut','shut','shut','zavřít'],['show','showed','shown','ukázat'],
+  // Added 19 Dec 2026 (business & forecasting verbs)
+  ['rise','rose','risen','stoupnout / vzrůst'],['deal','dealt','dealt','jednat / řešit (deal with)'],['forecast','forecast|forecasted','forecast|forecasted','předpovědět'],
+  ['withdraw','withdrew','withdrawn','stáhnout (objednávku)'],['freeze','froze','frozen','zmrazit'],['mean','meant','meant','znamenat / myslet'],
 ];
 
 /* ========================================================= */
