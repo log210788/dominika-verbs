@@ -228,7 +228,7 @@
         <span class="meter" id="m-mistakes"></span>
       </button>
     </div>
-    <p class="foot">Made for Dominika by Lewis · <button onclick="resetAll()">reset progress</button></p>
+    <p class="foot">Made for Dominika by Lewis · <button onclick="resetAll()">reset progress</button><br><span id="sync-st"></span></p>
   </main>
 
   <!-- QUIZ -->
@@ -585,7 +585,7 @@ function applyGrade(id, g) {
   c.ease = Math.max(1.3, (c.ease || 2.5) + ({ again: -0.2, hard: -0.15, good: 0, easy: 0.15 })[g]);
   if (g === 'again') { c.lapses = (c.lapses || 0) + 1; c.reps = 0; } else c.reps = (c.reps || 0) + 1;
   c.ivl = iv; c.due = addDays(day(), iv); c.last = day();
-  S.srs[id] = c; save();
+  S.srs[id] = c; touch(); save();
   return iv;
 }
 const fmtIvl = n => n <= 1 ? 'tomorrow' : n < 30 ? n + ' days' : n < 365 ? Math.round(n / 30) + ' mo' : (n / 365).toFixed(1) + ' yr';
@@ -643,6 +643,44 @@ async function flush() {
   flushing = false;
 }
 window.addEventListener('online', flushSoon);
+
+/* =========================================================
+   PRIVATE LINK SYNC: ?k=<her secret code> keeps progress the same on every device.
+   Without a code the app works as before (this device only).
+   ========================================================= */
+const SYNC_BASE = 'https://esl-games-lewis-34-default-rtdb.firebaseio.com/sync/';
+const KKEY = 'dominika_verbs_key';
+let syncKey = null, pulled = false, pushT = null;
+try {
+  const k = new URLSearchParams(location.search).get('k');
+  if (k && /^[A-Za-z0-9-]{12,40}$/.test(k)) localStorage.setItem(KKEY, k);
+  syncKey = localStorage.getItem(KKEY);
+} catch (e) {}
+const syncUrl = () => SYNC_BASE + encodeURIComponent(syncKey) + '.json';
+function syncNote(t) { const el = $('sync-st'); if (el) el.textContent = t; }
+function touch() { S.ts = Date.now(); if (syncKey) { clearTimeout(pushT); pushT = setTimeout(push, 1500); } }
+async function push(keepalive) {
+  if (!syncKey || !pulled || !S.ts || navigator.onLine === false) return;
+  const body = { ...S }; delete body.outbox; delete body.dv;
+  try { const r = await fetch(syncUrl(), { method: 'PUT', body: JSON.stringify(body), keepalive: !!keepalive }); syncNote(r.ok ? '☁ saved to your link' : ''); } catch (e) {}
+}
+async function pull() {
+  if (!syncKey) return;
+  try {
+    const r = await fetch(syncUrl()); if (!r.ok) return;
+    const remote = await r.json(); pulled = true;
+    if (remote && (remote.ts || 0) > (S.ts || 0)) {
+      // another device is newer: take its progress, keep this device's unsent answers
+      S = Object.assign({ mistakes: [], seen: {}, right: {}, streak: 0, lastDay: null, srs: {}, days: {}, newDay: { d: null, n: 0 }, srsInit: true },
+                        remote, { outbox: S.outbox || [], dv: S.dv });
+      save();
+      if (!$('home').classList.contains('hidden')) renderHome();
+      syncNote('☁ progress loaded from your link');
+    } else { syncNote('☁ your private link is connected'); if (S.ts) push(); }
+  } catch (e) {}
+}
+window.addEventListener('online', () => { if (syncKey) pulled ? push() : pull(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') push(true); else if (syncKey && !R) pull(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
 
 // Build a unified item list with stable ids
@@ -680,7 +718,7 @@ function say(text) {
 
 /* ---------- home ---------- */
 function show(id) { ['home', 'quiz', 'results'].forEach(x => $(x).classList.toggle('hidden', x !== id)); window.scrollTo(0, 0); }
-function goHome() { renderHome(); show('home'); }
+function goHome() { R = null; renderHome(); show('home'); }
 
 function renderHome() {
   if (S.lastDay && S.lastDay !== day() && S.lastDay !== day(new Date(Date.now() - 864e5))) S.streak = 0;
@@ -732,7 +770,7 @@ function renderCal() {
 function resetAll() {
   if (!confirm('Reset all progress on this phone?')) return;
   S = { mistakes: [], seen: {}, right: {}, streak: 0, lastDay: null, srs: {}, days: {}, newDay: { d: null, n: 0 },
-        outbox: S.outbox, dv: S.dv, srsInit: true }; save(); renderHome();
+        outbox: S.outbox, dv: S.dv, srsInit: true }; touch(); save(); renderHome();
 }
 
 function lessonItems() {
@@ -995,7 +1033,7 @@ function record(it, ok, yours, right) {
   } else logEvent(it, ok, yours);
   if (S.lastDay !== day()) { S.streak = S.lastDay === day(new Date(Date.now() - 864e5)) ? S.streak + 1 : 1; S.lastDay = day(); }
   $('streak').textContent = S.streak;
-  save();
+  touch(); save();
   renderDots();
 }
 
@@ -1059,6 +1097,7 @@ document.addEventListener('keydown', e => {
 
 load();
 initSrs();
+pull();
 flushSoon();
 if ('speechSynthesis' in window) speechSynthesis.getVoices();
 renderHome();
