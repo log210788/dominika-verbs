@@ -168,6 +168,15 @@
     <p class="sub">Pick an answer and get feedback straight away. Questions you miss come back at the end of the round.</p>
     <button class="start" onclick="start('mixed')">▶&nbsp; Start: 10 mixed verbs</button>
 
+    <div class="section-title">This week's lesson</div>
+    <div class="modes">
+      <button class="mode" onclick="start('lesson')" style="border-color:var(--green-line)">
+        <span class="ico" style="background:#e4f1ea">📘</span>
+        <span><b id="lesson-title">Lesson</b><span class="desc" id="lesson-desc"></span></span>
+        <span class="meter" id="m-lesson"></span>
+      </button>
+    </div>
+
     <div class="section-title">Or practise one thing</div>
     <div class="modes">
       <button class="mode" onclick="start('tense')">
@@ -346,7 +355,57 @@ const TENSE = [
   { s: 'I think 2027 ___ the top of the cycle.', v: 'be', a: 'will be', o: ['is being', 'is going be'], clue: 'I think', t: 'will (prediction / opinion)', f: 'I think + will + verb',
     rule: 'A prediction based on your opinion (I think, I expect, probably) → will.',
     why: { 'is being': '"Be" is a state here, so no -ing.', 'is going be': 'You need "to": "is going to be".' } },
+  // ===== Grammar course · Lesson 1: Present Perfect vs Past Simple (her 7 & 12 Dec sentences) =====
+  { s: "It's only 10 am and I ___ two hours moving my things into the new office.", v: 'spend', a: 'have spent', o: ['spend', 'spent'], clue: "It's only 10 am", t: 'Present Perfect', f: 'have / has + past participle',
+    rule: 'The time period (this morning) is not finished, and you can see the result now → Present Perfect.',
+    why: { 'spend': 'You said "I already spend one or two hours to move my stuff" (12 Dec). Present Simple is for habits, not something already done.', 'spent': 'Past Simple needs a finished time ("yesterday", "on Monday"). "It\'s only 10 am" means the morning is still going.' } },
+  { s: 'I still ___ the Christmas presents.', v: 'not finish buying', a: "haven't finished buying", o: ["am not finished buying", "didn't finish buying"], clue: 'still', t: 'Present Perfect', f: "still + haven't / hasn't + past participle",
+    rule: '"Still" + negative Present Perfect = it hasn\'t happened up to now (but you expect it to). "Still" goes before "haven\'t".',
+    why: { 'am not finished buying': 'You said "I\'m still not finished the Christmas gifts" (12 Dec). Czech "nemám hotové" → English uses have: "I haven\'t finished buying them".', "didn't finish buying": 'Past Simple means a finished time in the past. "Still" connects the past to now.' } },
+  { s: "I think I ___ 2026. Now I'm only thinking about next year.", v: 'already close', a: 'have already closed', o: ['already close', 'already closed'], clue: "Now I'm only thinking about next year", t: 'Present Perfect', f: 'have + already + past participle',
+    rule: 'Finished action + result now ("already") → Present Perfect. "Already" goes between "have" and the participle.',
+    why: { 'already close': 'You said "I think that I already close it" (12 Dec). Present Simple can\'t show that something is finished.', 'already closed': 'Americans sometimes say this, but in British English "already" goes with Present Perfect: "I\'ve already closed it".' } },
+  { s: 'Well done! You ___ what works for you. You can see the results.', v: 'already find', a: 'have already found', o: ['already find', 'have already founded'], clue: 'You can see the results', t: 'Present Perfect', f: 'have + already + past participle',
+    rule: 'A past action with a result you can see now → Present Perfect.',
+    why: { 'already find': 'You said "you already find the way it\'s working" (12 Dec). You need "have + found" because the result is now.', 'have already founded': '"Found – founded – founded" is a different verb: založit (a company). Find → found → found.' } },
+  { s: "It's the first time I ___ to an event with 450 people.", v: 'be', a: 'have been', o: ['am', 'was'], clue: "It's the first time", t: 'Present Perfect (experience)', f: "It's the first time + have / has + past participle",
+    rule: '"It\'s the first / second time…" is always followed by Present Perfect.',
+    why: { 'am': 'Czech says "je to poprvé, co jsem…", but English needs "It\'s the first time I\'ve been…".', 'was': '"It\'s" is about now, so use Present Perfect. "It was the first time I\'d been…" is for a past story.' } },
+  { s: 'I ___ so much time at home with her over the last month.', v: 'spend', a: 'have spent', o: ['spent', 'am spending'], clue: 'over the last month', t: 'Present Perfect', f: 'have / has + past participle',
+    rule: '"Over the last month / in the last few weeks" = a period up to today → Present Perfect. "Last month" (= November) → Past Simple.',
+    why: { 'spent': '"Spent" needs a finished time like "last month" (with no "the"). "Over THE last month" reaches up to today.', 'am spending': 'Present Continuous is for now. This is the whole period up to now.' } },
+  { s: 'She had a fever, but I ___ a doctor because it was over so quickly.', v: 'not call', a: "didn't call", o: ["wasn't calling", "haven't called"], clue: 'it was over so quickly', t: 'Past Simple', f: "didn't + verb",
+    rule: 'One complete action in a finished story → Past Simple. Past Continuous is only for an action IN PROGRESS at a moment.',
+    why: { "wasn't calling": 'You said "I wasn\'t calling a doctor" (12 Dec). Past Continuous = in the middle of an action ("I was cooking when she woke up"). Calling a doctor is one complete action → "didn\'t call".', "haven't called": 'The illness is over. It\'s a finished story → Past Simple.' } },
+  { s: 'I ___ in my old office for two years, but last Friday I moved out.', v: 'be', a: 'was', o: ['have been', 'am'], clue: 'last Friday I moved out', t: 'Past Simple', f: 'was / were',
+    rule: 'The situation is finished (you left), so use Past Simple, even with "for". "For" does NOT always mean Present Perfect!',
+    why: { 'have been': '"I have been there for two years" means you are STILL there. You moved out, so it\'s finished.', 'am': 'Present Simple is for now. You aren\'t in that office any more.' } },
+  { s: 'When ___ you ___ the new diet?', v: 'start', a: 'did / start', o: ['have / started', 'do / start'], clue: 'When', t: 'Past Simple', f: 'When + did + subject + verb?',
+    rule: '"When…?" asks about a finished moment → Past Simple. You asked this perfectly on 12 Dec!',
+    why: { 'have / started': '"When have you started?" is never correct: "when" always points to a finished time.', 'do / start': 'Present Simple asks about a habit, e.g. "When do you start work?"' } },
+  { s: 'I ___ English grammar at school, but now I need a refresh.', v: 'learn', a: 'learnt', o: ['have learnt', 'was learning'], clue: 'at school', t: 'Past Simple', f: 'verb + -ed (or irregular past)',
+    rule: 'A finished period of your life (at school, as a child, in 2010) → Past Simple.',
+    why: { 'have learnt': 'Your school years are finished, so use Past Simple. (On 12 Dec you said "I already knew it one time" → "I learnt it once, at school.")', 'was learning': 'Past Continuous is for an action in progress at one moment. Here it\'s the whole finished period.' } },
+  { s: 'My daughter ___ ill twice this month.', v: 'be', a: 'has been', o: ['was', 'is'], clue: 'this month', t: 'Present Perfect', f: 'has + been',
+    rule: '"This month / this week / this year" (not finished yet) + how many times → Present Perfect.',
+    why: { 'was': 'If the month were over ("in November") you\'d say "was". "This month" is still going.', 'is': '"Is ill twice" isn\'t possible. Counting times up to now → has been.' } },
+  { s: "Guess what? I ___ into a new office!", v: 'just move', a: 'have just moved', o: ['just moved', 'am just moving'], clue: 'Guess what?', t: 'Present Perfect', f: 'have + just + past participle',
+    rule: 'Fresh news that just happened → have just + participle. "Just" goes between "have" and the participle.',
+    why: { 'just moved': 'Americans say "I just moved", but in British English fresh news = Present Perfect: "I\'ve just moved".', 'am just moving': 'This means you are moving at this moment. The move is done.' } },
+  { s: 'I ___ to the company ball last Saturday.', v: 'go', a: 'went', o: ['have gone', 'have been'], clue: 'last Saturday', t: 'Past Simple', f: 'irregular past: go → went',
+    rule: 'As soon as you say WHEN (last Saturday, yesterday, in 2020) → Past Simple.',
+    why: { 'have been': '"I\'ve been to a ball" is a life experience with no time. With "last Saturday" → "I went".', 'have gone': '"Have gone" means you went and you are STILL there!' } },
+  { s: 'Have you ever ___ to a ball like that before?', v: 'go', a: 'been', o: ['gone', 'went'], clue: 'ever', t: 'Present Perfect (experience)', f: 'have + been (= gone and come back)',
+    rule: 'Life experience → "have been to" (you went and came back).',
+    why: { 'gone': '"Have you ever gone" sounds as if you are still there. For experiences use "been".', 'went': 'After "have" you need the participle. Went is Past Simple.' } },
 ];
+
+// This week's lesson in Lewis's grammar course: the "This week's lesson" button uses it.
+const LESSON = {
+  n: 1, title: 'Present Perfect vs Past Simple', desc: 'Finished time or up to now? Your own sentences',
+  tense: it => /^(Present Perfect|Past Simple)/.test(it.t) && !/Continuous/.test(it.t),
+  irr: ['be', 'buy', 'spend', 'find', 'go', 'see', 'do', 'have', 'win', 'learn', 'leave', 'meet', 'make', 'take', 'write', 'know', 'break', 'come', 'forget', 'choose'],
+};
 
 const PATTERN = [
   { s: "I'm looking forward to ___ you.", v: 'see', a: 'seeing', o: ['see', 'saw'], clue: 'looking forward to', t: 'look forward to + -ing', f: 'look forward to + -ing',
@@ -480,6 +539,10 @@ function renderHome() {
     const all = ITEMS.filter(x => x.kind === k), done = all.filter(x => S.right[x.id]).length;
     $('m-' + k).innerHTML = `${done}/${all.length}<div class="bar"><i style="width:${Math.round(done / all.length * 100)}%"></i></div>`;
   });
+  const les = lessonItems(), ldone = les.filter(x => S.right[x.id]).length;
+  $('lesson-title').textContent = `Lesson ${LESSON.n}: ${LESSON.title}`;
+  $('lesson-desc').textContent = LESSON.desc;
+  $('m-lesson').innerHTML = `${ldone}/${les.length}<div class="bar"><i style="width:${Math.round(ldone / les.length * 100)}%"></i></div>`;
   const n = S.mistakes.length;
   $('mistakes-btn').classList.toggle('hidden', n === 0);
   $('m-mistakes').textContent = n;
@@ -488,6 +551,10 @@ function renderHome() {
 function resetAll() {
   if (!confirm('Reset all progress on this phone?')) return;
   S = { mistakes: [], seen: {}, right: {}, streak: 0, lastDay: null }; save(); renderHome();
+}
+
+function lessonItems() {
+  return ITEMS.filter(x => (x.kind === 'tense' && LESSON.tense(x)) || (x.kind === 'irregular' && LESSON.irr.includes(x.base)));
 }
 
 /* ---------- round ---------- */
@@ -506,6 +573,9 @@ function start(mode) {
     const rest = ITEMS.filter(x => !mist.includes(x));
     q = shuffle([...mist, ...pick(rest.filter(x => x.kind === 'tense'), 4), ...pick(rest.filter(x => x.kind === 'irregular'), 2), ...pick(rest.filter(x => x.kind === 'pattern'), 2)]).slice(0, 10);
     while (q.length < 10) q.push(pick(ITEMS.filter(x => !q.includes(x)), 1)[0]);
+  } else if (mode === 'lesson') {
+    const les = lessonItems();
+    q = shuffle([...pick(les.filter(x => x.kind === 'tense'), 7), ...pick(les.filter(x => x.kind === 'irregular'), 3)]);
   } else q = pick(ITEMS.filter(x => x.kind === mode), 10);
   if (!q.length) return start('mixed');
   R = { mode, queue: q, base: q.length, i: 0, results: [], wrongLog: [], retried: new Set(), answered: false };
