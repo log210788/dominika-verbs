@@ -569,7 +569,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e
    ANKI-STYLE DAILY REVIEW (spaced repetition, SM-2 style)
    card: { due: 'YYYY-MM-DD', ivl: days, ease, reps, lapses }
    ========================================================= */
-const NEW_PER_DAY = 10, MAX_REVIEWS = 60;
+const NEW_PER_DAY = 20, MAX_REVIEWS = 60;
 function ivlFor(c) {
   if (!c || !c.reps) return { again: 1, hard: 1, good: 1, easy: 4 };
   const cur = Math.max(1, c.ivl), e = c.ease || 2.5;
