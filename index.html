@@ -426,11 +426,51 @@ const TENSE = [
   { s: 'Have you ever ___ to a ball like that before?', v: 'go', a: 'been', o: ['gone', 'went'], clue: 'ever', t: 'Present Perfect (experience)', f: 'have + been (= gone and come back)',
     rule: 'Life experience → "have been to" (you went and came back).',
     why: { 'gone': '"Have you ever gone" sounds as if you are still there. For experiences use "been".', 'went': 'After "have" you need the participle. Went is Past Simple.' } },
+  // ===== Lesson 1 extra practice (signal words, word order, been / gone, for / since) =====
+  { s: "I ___ my new office yet. I need some flowers!", v: 'not decorate', a: "haven't decorated", o: ["didn't decorate", "don't decorate"], clue: 'yet', t: 'Present Perfect', f: "haven't + past participle + yet",
+    rule: '"Yet" = up to now (and you expect it to happen) → Present Perfect, with "yet" at the end.',
+    why: { "didn't decorate": 'Past Simple needs a finished time. "Yet" reaches up to now.', "don't decorate": 'Present Simple is for habits: "I don\'t decorate offices."' } },
+  { s: 'Two guys from procurement ___ to help me on Friday.', v: 'offer', a: 'offered', o: ['have offered', 'were offering'], clue: 'on Friday', t: 'Past Simple', f: 'verb + -ed',
+    rule: 'You say WHEN (on Friday) → Past Simple.',
+    why: { 'have offered': 'Present Perfect can\'t go with a finished time like "on Friday".', 'were offering': 'Past Continuous = in the middle of an action. The offer is one complete action.' } },
+  { s: 'She ___ a high temperature on Sunday night.', v: 'have', a: 'had', o: ['has had', 'was having'], clue: 'on Sunday night', t: 'Past Simple', f: 'irregular past: have → had',
+    rule: 'A finished time (on Sunday night) → Past Simple.',
+    why: { 'has had': '"Has had" is up to now with no finished time: "She has had a temperature all week."', 'was having': '"Have a temperature" is a state, so no -ing.' } },
+  { s: 'We ___ two new people this year.', v: 'already hire', a: 'have already hired', o: ['already hire', 'are already hiring'], clue: 'this year', t: 'Present Perfect', f: 'have + already + past participle',
+    rule: '"This year" is not finished + "already" → Present Perfect.',
+    why: { 'already hire': 'Present Simple is for habits. This is done, with a result now.', 'are already hiring': 'This means the hiring is in progress now. They are already hired.' } },
+  { s: 'My colleague and I ___ each other since university.', v: 'know', a: 'have known', o: ['know', 'are knowing'], clue: 'since university', t: 'Present Perfect', f: 'have + known + since',
+    rule: 'Started in the past and still true + "since" → Present Perfect.',
+    why: { 'know': 'Czech uses the present ("známe se od…"), but with "since" English needs "have known".', 'are knowing': '"Know" is a state verb: it never takes -ing.' } },
+  { s: "Sorry, Lewis isn't here. He ___ to the gym. He'll be back at two.", v: 'go', a: 'has gone', o: ['has been', 'went'], clue: "He'll be back at two", t: 'Present Perfect', f: 'has gone = went and is still there',
+    rule: '"Has gone" = he went and he is still there. "Has been" = he went and came back.',
+    why: { 'has been': '"Has been to the gym" means he is back already. He isn\'t here, so "has gone".', 'went': 'Possible with a time ("He went at one"), but with a result now (he isn\'t here) → "has gone".' } },
+  { s: "I've ___ sent the invoice. You don't need to remind me.", a: 'already', o: ['yet', 'still'], clue: "You don't need to remind me", t: 'Present Perfect (signal word)', f: 'have + already + past participle',
+    rule: '"Already" = sooner than expected, in positive sentences, between "have" and the participle.',
+    why: { 'yet': '"Yet" is for questions and negatives, at the end: "I haven\'t sent it yet."', 'still': '"Still" goes with negatives: "I still haven\'t sent it."' } },
+  { s: 'Have you finished the report ___?', a: 'yet', o: ['still', 'ever'], clue: 'Have you finished', t: 'Present Perfect (signal word)', f: 'Have you + past participle + yet?',
+    rule: '"Yet" at the end of a question = "I expect it to happen; has it happened?"',
+    why: { 'still': '"Still" doesn\'t go at the end. "Are you still writing it?"', 'ever': '"Ever" = at any time in your life, and it goes before the participle: "Have you ever written a report?"' } },
+  { s: "I ___ haven't bought the flowers for my office.", a: 'still', o: ['yet', 'already'], clue: "haven't", t: 'Present Perfect (signal word)', f: "still + haven't + past participle",
+    rule: '"Still" goes BEFORE "haven\'t": later than expected, and not done up to now.',
+    why: { 'yet': '"Yet" goes at the end: "I haven\'t bought the flowers yet."', 'already': '"Already" is for positive sentences: "I\'ve already bought them."' } },
+  { s: 'She has been ill ___ Sunday.', a: 'since', o: ['for', 'from'], clue: 'Sunday', t: 'Present Perfect (signal word)', f: 'since + starting point',
+    rule: '"Since" + the START (Sunday, 2020, I was a child). "For" + the LENGTH (three days, two years).',
+    why: { 'for': '"For" needs a length of time: "for three days".', 'from': 'Czech "od neděle" → English "since Sunday" with Present Perfect. "From" needs "to": "from Sunday to Tuesday".' } },
+  { s: 'She has been at home ___ three days.', a: 'for', o: ['since', 'during'], clue: 'three days', t: 'Present Perfect (signal word)', f: 'for + length of time',
+    rule: '"For" + the LENGTH (three days). "Since" + the START (Sunday).',
+    why: { 'since': '"Since" needs a starting point: "since Sunday".', 'during': '"During" + a noun (during the meeting), not a length of time.' } },
+  { s: "I ___ to Dubai, but it's on my bucket list.", v: 'never be', a: 'have never been', o: ['never was', 'have never gone'], clue: "it's on my bucket list", t: 'Present Perfect (experience)', f: 'have + never + been',
+    rule: 'Life experience up to now → "have never been to".',
+    why: { 'never was': 'Your life isn\'t finished! Up to now → "have never been".', 'have never gone': 'For experiences (travel) English uses "been": "I\'ve never been to Dubai."' } },
+  { s: 'What time ___ you ___ home after the ball?', v: 'get', a: 'did / get', o: ['have / got', 'do / get'], clue: 'after the ball', t: 'Past Simple', f: 'did + subject + verb?',
+    rule: '"What time…?" / "When…?" about a finished event → Past Simple.',
+    why: { 'have / got': 'A question about a finished moment (after the ball) can\'t be Present Perfect.', 'do / get': 'Present Simple asks about a habit: "What time do you get home from work?"' } },
 ];
 
 // This week's lesson in Lewis's grammar course: the "This week's lesson" button uses it.
 const LESSON = {
-  n: 1, title: 'Present Perfect vs Past Simple', desc: 'Finished time or up to now? Your own sentences',
+  n: 1, title: 'Present Perfect vs Past Simple', desc: 'Extra practice: finished time or up to now? Your own sentences, already / yet / still, for / since',
   tense: it => /^(Present Perfect|Past Simple)/.test(it.t) && !/Continuous/.test(it.t),
   irr: ['be', 'buy', 'spend', 'find', 'go', 'see', 'do', 'have', 'win', 'learn', 'leave', 'meet', 'make', 'take', 'write', 'know', 'break', 'come', 'forget', 'choose'],
 };
@@ -660,7 +700,8 @@ function renderHome() {
   const rb = $('review-btn');
   if (due + nw > 0) {
     rb.innerHTML = `📅&nbsp; Today's review · ${due} due · ${nw} new`;
-    $('review-sub').textContent = 'About ' + Math.max(1, Math.round((due + nw) * 0.25)) + ' min. Each sentence comes back just before you would forget it.';
+    const missed = S.lastDay ? daysBetween(S.lastDay, day()) - 1 : 0;
+    $('review-sub').textContent = (missed > 0 && due ? `Catch-up: you missed ${missed} day${missed > 1 ? 's' : ''}, so ${due} are waiting. ` : '') + 'About ' + Math.max(1, Math.round((due + nw) * 0.25)) + ' min. Each sentence comes back just before you would forget it.';
   } else {
     const next = Object.values(S.srs).map(c => c.due).sort()[0];
     rb.innerHTML = '✅&nbsp; All done for today!';
